@@ -1,0 +1,121 @@
+<?php
+/*
+ Plugin Name: Speed Up - Translation
+ Plugin URI: http://wordpress.org/plugins/speed-up-translation/
+ Description: Localization is a big performance hit on WordPress. This plugin offers a caching solution which ideally almost cancel out the performance impact of localization.
+ Version: 1.0.0
+ Author: Simone Nigro
+ Author URI: https://profiles.wordpress.org/nigrosimone
+ 
+ Released under the GNU General Public License (GPL)
+ http://www.gnu.org/licenses/gpl.txt
+ */
+
+if ( !defined('ABSPATH') ) exit;
+
+
+class SpeedUp_Translation {
+
+	/**
+	 * Instance of the object.
+	 * 
+	 * @since  1.0.0
+	 * @static
+	 * @access public
+	 * @var null|object
+	 */
+	public static $instance = null;
+
+	/**
+	 * Access the single instance of this class.
+	 *
+	 * @since  1.0.0
+	 * @return SpeedUp_Translation
+	 */
+	public static function get_instance() {
+		if ( null === self::$instance ) {
+			self::$instance = new self();
+		}
+		return self::$instance;
+	}
+
+	/**
+	 * Constructor
+	 * 
+	 * @since  1.0.0
+	 * @return SpeedUp_Translation
+	 */
+	private function __construct(){
+	    add_filter('override_load_textdomain', array($this, 'cache_textdomain' ), PHP_INT_MAX, 3);
+    }
+    
+    /**
+     * Cache the textdomain.
+     * 
+     * @since  1.0.0
+     * @param  boolean $override
+     * @param  string  $domain
+     * @param  string  $mofile
+     * @return boolean
+     */
+    public function cache_textdomain($override, $domain, $mofile) {
+    
+        global $l10n;
+        
+        // check if is in admin
+        if( is_admin() ){
+        	return false;
+        }
+    
+        // check if $mofile exisist
+        if ( !is_file($mofile) ){
+            return false;
+        }
+
+        // Creates a unique key for cache
+        $key = $domain.'_'.md5($mofile);
+    
+        // Try to retrive data from cache
+        $data = get_transient($key, null);
+    
+        // Retrieve the last modified date of the translation files
+        $mtime = filemtime($mofile);
+    
+        $mo = new \MO();
+    
+        // if cache not return data or data it's old
+        if ( !$data || !isset($data['mtime']) || ($mtime > $data['mtime']) ) {
+            
+            // retrive data from MO file
+            if ( $mo->import_from_file( $mofile ) ){
+    
+                $data = array(
+                    'mtime'   => $mtime,
+                    'entries' => $mo->entries,
+                    'headers' => $mo->headers
+                );
+    
+                // save data in cache
+                set_transient($key, $data, DAY_IN_SECONDS);
+    
+            } else {
+                return false;
+            }
+    
+        } else {
+            $mo->entries = $data['entries'];
+            $mo->headers = $data['headers'];
+        }
+    
+        if ( isset( $l10n[$domain] ) ) {
+            $mo->merge_with( $l10n[$domain] );
+        }
+    
+        $l10n[$domain] = &$mo;
+    
+        return true;
+    }
+}
+
+// Init
+SpeedUp_Translation::get_instance();
