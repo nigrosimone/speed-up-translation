@@ -1,20 +1,25 @@
 === Speed Up - Translation ===
+Contributors: nigro.simone
+Donate link: http://paypal.me/snwp
 Tags: performance, speed, translation
 Requires at least: 3.0
 Tested up to: 4.6
-Stable tag: 1.0.0
+Stable tag: 1.0.1
+License: GPLv2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Localization is a big performance hit on WordPress. This plugin offers a caching solution which ideally almost cancel out the performance impact of localization.
+The translations reduces speed of Wordpress. This plugin offers a caching solution that reduces this effects on performance.
 
 == Description ==
 
-Localization is a big performance hit on WordPress. 
+The translations reduces speed of Wordpress.
 
-For each translation file, WordPress has to unpack it, then each entry will be converted into an Translation_Entry object.
+For each translation file, WordPress unpacks it and then everyone will be converted in an "Translation_Entry" object. This process, repeated at each page view, is a waste time and resource.
 
-This plugin offers a caching solution which ideally almost cancel out the performance impact of localization.
+This plugin offers a caching solution that reduces this effects on performance.
 
-No options are available: you install it and the plugin takes care of everything.
+Configurations are not required! You just have to install it and after the plugin does it all, none further action it's required.
+This plugin is very light: only 5 kb.
 
 == Installation ==
 
