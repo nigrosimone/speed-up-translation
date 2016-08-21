@@ -3,7 +3,7 @@
  Plugin Name: Speed Up - Translation
  Plugin URI: http://wordpress.org/plugins/speed-up-translation/
  Description: The translations reduces speed of Wordpress. This plugin offers a caching solution that reduces this effects on performance.
- Version: 1.0.2
+ Version: 1.0.3
  Author: Simone Nigro
  Author URI: https://profiles.wordpress.org/nigrosimone
  License: GPLv2 or later
@@ -66,8 +66,8 @@ class SpeedUp_Translation {
         	return false;
         }
     
-        // check if $mofile exisist
-        if ( !is_file($mofile) ){
+        // check if $mofile exisist and is readable
+        if ( !is_readable($mofile) ){
             return false;
         }
 

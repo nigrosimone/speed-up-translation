@@ -4,7 +4,7 @@ Donate link: http://paypal.me/snwp
 Tags: performance, speed, translation
 Requires at least: 3.0
 Tested up to: 4.6
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,19 +14,38 @@ The translations reduces speed of Wordpress. This plugin offers a caching soluti
 
 The translations reduces speed of Wordpress.
 
+For localized WordPress the loading time of translation files accounts for 30% of the entire processing time (less or more 40 milliseconds per page).
+
 For each translation file, WordPress unpacks it and then everyone will be converted in an "Translation_Entry" object. This process, repeated at each page view, is a waste time and resource.
 
-This plugin offers a caching solution that reduces this effects on performance.
+You can make this process 3 times faster by just installing this plugin. This plugin offers a caching solution using the WordPress standard cache mechanism that reduces this effects on performance.
 
 Configurations are not required! You just have to install it and after the plugin does it all, none further action it's required.
-This plugin is very light: only 5 kb.
+
+This plugin is very light: only 5 kB.
+
+== Features ==
+
+* No configuration
+* Supports multiple languages
+* Supports plugin's translation files caching
+* Supports WordPress Network/Multisite installation
+* Cache automatically expire when translation file is updated
 
 == Installation ==
 
 1. Upload the complete `speed-up-translation` folder to the `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
 
+== Recommended Installation ==
+
+For better performance, verify that `/wp-content/object-cache.php` is installed (see https://codex.wordpress.org/Class_Reference/WP_Object_Cache#Persistent_Cache_Plugins).
+
 == Changelog ==
+
+= 1.0.3 =
+* 22 Aug. 2016
+* Improve readme.txt
 
 = 1.0.2 =
 * 21 Aug. 2016
