@@ -4,7 +4,7 @@ Donate link: http://paypal.me/snwp
 Tags: performance, speed, translation
 Requires at least: 3.0
 Tested up to: 4.6
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,14 @@ This plugin is very light: only 5 kb.
 
 == Changelog ==
 
-= 1.0 =
+= 1.0.2 =
+* 21 Aug. 2016
+* Fix readme.txt
+
+= 1.0.1 =
+* 21 Aug. 2016
+* Improve readme.txt
+
+= 1.0.0 =
 * 17 Aug. 2016
 * Initial release.
