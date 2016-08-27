@@ -3,7 +3,7 @@
  Plugin Name: Speed Up - Translation
  Plugin URI: http://wordpress.org/plugins/speed-up-translation/
  Description: The translations reduces speed of Wordpress. This plugin offers a caching solution that reduces this effects on performance.
- Version: 1.0.3
+ Version: 1.0.4
  Author: Simone Nigro
  Author URI: https://profiles.wordpress.org/nigrosimone
  License: GPLv2 or later
@@ -15,37 +15,37 @@ if ( !defined('ABSPATH') ) exit;
 
 class SpeedUp_Translation {
 
-	/**
-	 * Instance of the object.
-	 * 
-	 * @since  1.0.0
-	 * @static
-	 * @access public
-	 * @var null|object
-	 */
-	public static $instance = null;
+    /**
+     * Instance of the object.
+     * 
+     * @since  1.0.0
+     * @static
+     * @access public
+     * @var null|object
+     */
+    public static $instance = null;
 
-	/**
-	 * Access the single instance of this class.
-	 *
-	 * @since  1.0.0
-	 * @return SpeedUp_Translation
-	 */
-	public static function get_instance() {
-		if ( null === self::$instance ) {
-			self::$instance = new self();
-		}
-		return self::$instance;
-	}
+    /**
+     * Access the single instance of this class.
+     *
+     * @since  1.0.0
+     * @return SpeedUp_Translation
+     */
+    public static function get_instance() {
+        if ( null === self::$instance ) {
+            self::$instance = new self();
+        }
+        return self::$instance;
+    }
 
-	/**
-	 * Constructor
-	 * 
-	 * @since  1.0.0
-	 * @return SpeedUp_Translation
-	 */
-	private function __construct(){
-	    add_filter('override_load_textdomain', array($this, 'cache_textdomain' ), PHP_INT_MAX, 3);
+    /**
+     * Constructor
+     * 
+     * @since  1.0.0
+     * @return SpeedUp_Translation
+     */
+    private function __construct(){
+        add_filter('override_load_textdomain', array($this, 'cache_textdomain' ), PHP_INT_MAX, 3);
     }
     
     /**
@@ -63,7 +63,7 @@ class SpeedUp_Translation {
         
         // check if is in admin
         if( is_admin() ){
-        	return false;
+            return false;
         }
     
         // check if $mofile exisist and is readable
