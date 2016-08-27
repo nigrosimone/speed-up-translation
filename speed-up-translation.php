@@ -3,7 +3,7 @@
  Plugin Name: Speed Up - Translation
  Plugin URI: http://wordpress.org/plugins/speed-up-translation/
  Description: The translations reduces speed of Wordpress. This plugin offers a caching solution that reduces this effects on performance.
- Version: 1.0.4
+ Version: 1.0.5
  Author: Simone Nigro
  Author URI: https://profiles.wordpress.org/nigrosimone
  License: GPLv2 or later
@@ -24,6 +24,23 @@ class SpeedUp_Translation {
      * @var null|object
      */
     public static $instance = null;
+    
+    /**
+     * Number of mo files stored in cached.
+     * 
+     * @since  1.0.5
+     * @var unknown
+     */
+    private $mo_cached_num = 0;
+    
+    
+    /**
+     * Total number of mo files.
+     *
+     * @since  1.0.5
+     * @var unknown
+     */
+    private $mo_files_num = 0;
 
     /**
      * Access the single instance of this class.
@@ -46,6 +63,17 @@ class SpeedUp_Translation {
      */
     private function __construct(){
         add_filter('override_load_textdomain', array($this, 'cache_textdomain' ), PHP_INT_MAX, 3);
+        add_action('wp_footer', array($this, 'print_stats' ), PHP_INT_MAX);
+    }
+    
+    /**
+     * Print some cache statistics.
+     * 
+     * @since  1.0.5
+     * @return void
+     */
+    function print_stats(){
+        echo '<!-- "Speed Up - Translation" has cached '. $this->mo_cached_num . ' of '. $this->mo_files_num .' translation files -->';
     }
     
     /**
@@ -70,7 +98,10 @@ class SpeedUp_Translation {
         if ( !is_readable($mofile) ){
             return false;
         }
-
+        
+        // increment mo files number
+        $this->mo_files_num++;
+        
         // Creates a unique key for cache
         $key = $domain.'_'.md5($mofile);
     
@@ -102,6 +133,10 @@ class SpeedUp_Translation {
             }
     
         } else {
+            
+			// increment total number of mo files.
+            $this->mo_cached_num++;
+            
             $mo->entries = $data['entries'];
             $mo->headers = $data['headers'];
         }

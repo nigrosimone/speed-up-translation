@@ -4,7 +4,7 @@ Donate link: http://paypal.me/snwp
 Tags: performance, speed, translation, fast, gettext, i18n, internationalization, l10n, language, languages, localization, localize, mo, Optimization, optimize, performance, speed, translate, translation, tuning, cache, cache dynamic menu, caching, web performance optimization, wordpress optimization tool, wp-cache
 Requires at least: 3.0
 Tested up to: 4.6
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,6 +42,9 @@ This plugin is very light: only 5 kB.
 For better performance, verify that `/wp-content/object-cache.php` is installed (see https://codex.wordpress.org/Class_Reference/WP_Object_Cache#Persistent_Cache_Plugins).
 
 == Changelog ==
+
+= 1.0.5 =
+* Added cache statistics in the bottom of page (with html comment)
 
 = 1.0.4 =
 * Improve readme.txt
