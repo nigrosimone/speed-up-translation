@@ -3,7 +3,7 @@
  Plugin Name: Speed Up - Translation
  Plugin URI: http://wordpress.org/plugins/speed-up-translation/
  Description: The translations reduces speed of Wordpress. This plugin offers a caching solution that reduces this effects on performance.
- Version: 1.0.6
+ Version: 1.0.7
  Author: Simone Nigro
  Author URI: https://profiles.wordpress.org/nigrosimone
  License: GPLv2 or later
@@ -62,8 +62,11 @@ class SpeedUp_Translation {
      * @return SpeedUp_Translation
      */
     private function __construct(){
-        add_filter('override_load_textdomain', array($this, 'cache_textdomain' ), PHP_INT_MAX, 3);
-        add_action('wp_footer', array($this, 'print_stats' ), PHP_INT_MAX);
+        
+        if( !is_admin() ){
+            add_filter('override_load_textdomain', array($this, 'cache_textdomain' ), PHP_INT_MAX, 3);
+            add_action('wp_footer',                array($this, 'print_stats' ), PHP_INT_MAX);
+        }
     }
     
     /**
@@ -73,7 +76,9 @@ class SpeedUp_Translation {
      * @return void
      */
     function print_stats(){
-        echo '<!-- "Speed Up - Translation" has cached '. $this->mo_cached_num . ' of '. $this->mo_files_num .' translation files -->';
+        if( $this->mo_files_num > 0 ){
+            echo '<!-- "Speed Up - Translation" has cached '. $this->mo_cached_num . ' of '. $this->mo_files_num .' translation files -->';
+        }
     }
     
     /**
@@ -88,11 +93,6 @@ class SpeedUp_Translation {
     public function cache_textdomain($override, $domain, $mofile) {
     
         global $l10n;
-        
-        // check if is in admin
-        if( is_admin() ){
-            return false;
-        }
     
         // check if $mofile exisist and is readable
         if ( !is_readable($mofile) ){
@@ -134,7 +134,7 @@ class SpeedUp_Translation {
     
         } else {
             
-			// increment total number of mo files.
+            // increment total number of mo files.
             $this->mo_cached_num++;
             
             $mo->entries = $data['entries'];
