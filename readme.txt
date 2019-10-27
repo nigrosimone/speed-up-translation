@@ -1,10 +1,10 @@
-=== Speed Up - Translation ===
+=== Speed Up - Translation Cache ===
 Contributors: nigro.simone
 Donate link: http://paypal.me/snwp
 Tags: performance, speed, translation, fast, gettext, i18n, internationalization, l10n, language, languages, localization, localize, mo, Optimization, optimize, performance, speed, translate, translation, tuning, cache, caching, web performance optimization, wordpress optimization tool, wp-cache
 Requires at least: 3.0
 Tested up to: 5.2
-Stable tag: 1.0.10
+Stable tag: 1.0.11
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,6 +42,9 @@ This plugin is very light: only 5 kB.
 For better performance, verify that `/wp-content/object-cache.php` is installed (see https://codex.wordpress.org/Class_Reference/WP_Object_Cache#Persistent_Cache_Plugins).
 
 == Changelog ==
+
+= 1.0.11 =
+* Just update the name of plugin from "Speed Up - Translation" to "Speed Up - Translation Cache"
 
 = 1.0.10 =
 * Tested up to Wordpress 5.2
