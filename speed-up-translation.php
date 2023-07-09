@@ -93,6 +93,11 @@ class SpeedUp_Translation {
     public function cache_textdomain($override, $domain, $mofile) {
     
         global $l10n;
+		
+		// check if override
+		if ($override) { 
+			return true;
+		}
     
         // check if $mofile exisist and is readable
         if ( !is_readable($mofile) ){
