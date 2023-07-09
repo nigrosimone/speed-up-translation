@@ -4,7 +4,7 @@ Donate link: http://paypal.me/snwp
 Tags: performance, speed, translation, fast, gettext, i18n, internationalization, l10n, language, languages, localization, localize, mo, Optimization, optimize, performance, speed, translate, translation, tuning, cache, caching, web performance optimization, wordpress optimization tool, wp-cache
 Requires at least: 3.0
 Tested up to: 6.0
-Stable tag: 1.0.18
+Stable tag: 1.0.19
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,7 +43,7 @@ For better performance, verify that `/wp-content/object-cache.php` is installed 
 
 == Changelog ==
 
-= 1.0.18 =
+= 1.0.19 =
 * Check if override
 
 = 1.0.17 =
