@@ -1,7 +1,7 @@
 === Speed Up - Translation Cache ===
 Contributors: nigro.simone
 Donate link: http://paypal.me/snwp
-Tags: performance, speed, translation, fast, gettext, i18n, internationalization, l10n, language, languages, localization, localize, mo, Optimization, optimize, performance, speed, translate, translation, tuning, cache, caching, web performance optimization, wordpress optimization tool, wp-cache
+Tags: translation cache, gettext, mo files, l10n, performance
 Requires at least: 3.0
 Tested up to: 7.0
 Stable tag: 1.0.20

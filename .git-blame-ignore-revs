@@ -1,0 +1,6 @@
+# Commit puramente meccanici, da saltare in "git blame".
+#
+# GitHub usa questo file automaticamente. In locale lo attiva composer install.
+
+# Riformattazione secondo i WordPress Coding Standards (solo phpcbf).
+a9b12db7bce93083d25f590597263ee17d649475

@@ -77,9 +77,9 @@ class SpeedUp_Translation {
 	 * @since  1.0.5
 	 * @return void
 	 */
-	function print_stats() {
+	public function print_stats() {
 		if ( $this->mo_files_num > 0 ) {
-			echo '<!-- "Speed Up - Translation" has cached ' . $this->mo_cached_num . ' of ' . $this->mo_files_num . ' translation files -->';
+			echo '<!-- "Speed Up - Translation" has cached ' . esc_html( $this->mo_cached_num ) . ' of ' . esc_html( $this->mo_files_num ) . ' translation files -->';
 		}
 	}
 
@@ -151,6 +151,10 @@ class SpeedUp_Translation {
 			$mo->merge_with( $l10n[ $domain ] );
 		}
 
+		// Scrivere in $l10n e' il senso stesso del filtro override_load_textdomain:
+		// dicendo a WordPress "l'ho caricato io", il dominio va popolato qui,
+		// altrimenti le traduzioni non arrivano da nessuna parte.
+		// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 		$l10n[ $domain ] = &$mo;
 
 		return true;
