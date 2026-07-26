@@ -53,7 +53,7 @@ files were served from cache:
 
 ## Requirements
 
-WordPress 3.0 or newer. No server-side requirements.
+WordPress 6.0 or newer, PHP 7.0 or newer. No server-side requirements.
 
 ## Installation
 

@@ -2,7 +2,8 @@
 Contributors: nigro.simone
 Donate link: http://paypal.me/snwp
 Tags: translation cache, gettext, mo files, l10n, performance
-Requires at least: 3.0
+Requires at least: 6.0
+Requires PHP: 7.0
 Tested up to: 7.0
 Stable tag: 1.0.20
 License: GPLv2 or later
