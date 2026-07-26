@@ -5,7 +5,7 @@ Tags: translation cache, gettext, mo files, l10n, performance
 Requires at least: 6.0
 Requires PHP: 7.0
 Tested up to: 7.0
-Stable tag: 1.0.20
+Stable tag: 1.0.21
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,11 @@ This plugin is very light: only 5 kB.
 For better performance, verify that `/wp-content/object-cache.php` is installed (see https://codex.wordpress.org/Class_Reference/WP_Object_Cache#Persistent_Cache_Plugins).
 
 == Changelog ==
+
+= 1.0.21 =
+* Escape the cache statistics comment
+* Declare public visibility on print_stats()
+* Declare minimum requirements: WordPress 6.0 and PHP 7.0
 
 = 1.0.20 =
 * Tested up to Wordpress 7.0
