@@ -13,6 +13,11 @@ re-parsing the same `.mo` files on every single page view.
 
 📦 [Get it on WordPress.org](https://wordpress.org/plugins/speed-up-translation/)
 
+> [!WARNING]
+> **This plugin is no longer needed on WordPress 6.5 or later.** Version 6.5 introduced performant translations: the core caches parsed translations itself, through `.l10n.php` files, without transients and faster than this plugin can.
+>
+> **You can safely deactivate it.** On WordPress 6.4 and earlier it still does useful work.
+
 ## What it does
 
 On a localised site, WordPress reads every `.mo` translation file **on every request**,

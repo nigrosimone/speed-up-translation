@@ -202,4 +202,72 @@ class TranslationCacheTest extends TestCase {
         $this->assertStringContainsString('has cached 1 of 2 translation files', $out);
         $this->assertStringStartsWith('<!--', $out);
     }
+    // -----------------------------------------------------------------------
+    // Avviso di deprecazione
+    // -----------------------------------------------------------------------
+
+    private function noticeOutput() {
+        ob_start();
+        SpeedUp_Translation::get_instance()->deprecation_notice();
+        return (string) ob_get_clean();
+    }
+
+    public function test_l_avviso_dice_che_il_plugin_non_serve_piu() {
+        $messaggio = SpeedUp_Translation::deprecation_message();
+
+        $this->assertStringContainsString('notice notice-warning', $messaggio);
+        $this->assertStringContainsString('no longer needed', $messaggio);
+    }
+
+    /**
+     * Non richiudibile di proposito: un avviso che si puo' chiudere viene
+     * dimenticato, e il punto e' che il plugin non ha piu' ragione di girare.
+     */
+    public function test_l_avviso_non_e_richiudibile() {
+        $this->assertStringNotContainsString('is-dismissible', SpeedUp_Translation::deprecation_message());
+    }
+
+    /**
+     * @dataProvider schermateInCuiSiVede
+     */
+    public function test_si_vede_dove_e_azionabile($schermata) {
+        $GLOBALS['speedup_screen_id'] = $schermata;
+        $GLOBALS['speedup_can_manage'] = true;
+
+        $this->assertNotSame('', $this->noticeOutput(), "Doveva comparire su: $schermata");
+    }
+
+    public function schermateInCuiSiVede() {
+        return array(
+            'bacheca'         => array('dashboard'),
+            'bacheca di rete' => array('dashboard-network'),
+            'plugin'          => array('plugins'),
+            'plugin di rete'  => array('plugins-network'),
+        );
+    }
+
+    /**
+     * Un avviso non richiudibile su ogni schermata sarebbe fastidioso invece
+     * che informativo.
+     */
+    public function test_non_si_vede_altrove() {
+        $GLOBALS['speedup_screen_id'] = 'post';
+        $GLOBALS['speedup_can_manage'] = true;
+
+        $this->assertSame('', $this->noticeOutput());
+    }
+
+    public function test_non_si_vede_a_chi_non_puo_disattivare_plugin() {
+        $GLOBALS['speedup_screen_id'] = 'plugins';
+        $GLOBALS['speedup_can_manage'] = false;
+
+        $this->assertSame('', $this->noticeOutput());
+    }
+
+    public function test_regge_l_assenza_di_una_schermata() {
+        $GLOBALS['speedup_screen_id'] = null;
+        $GLOBALS['speedup_can_manage'] = true;
+
+        $this->assertSame('', $this->noticeOutput());
+    }
 }
