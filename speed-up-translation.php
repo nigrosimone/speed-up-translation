@@ -68,6 +68,9 @@ class SpeedUp_Translation {
 		if ( ! is_admin() ) {
 			add_filter( 'override_load_textdomain', array( $this, 'cache_textdomain' ), PHP_INT_MAX, 3 );
 			add_action( 'wp_footer', array( $this, 'print_stats' ), PHP_INT_MAX );
+		} else {
+			// Il plugin resta funzionante: l'avviso informa, non rompe.
+			add_action( 'admin_notices', array( $this, 'deprecation_notice' ) );
 		}
 	}
 
@@ -158,6 +161,65 @@ class SpeedUp_Translation {
 		$l10n[ $domain ] = &$mo;
 
 		return true;
+	}
+
+	/**
+	 * Warn that this plugin is no longer needed.
+	 *
+	 * Deliberately not dismissible: a notice that can be dismissed is a notice
+	 * that gets forgotten, and the point of this one is that the plugin has no
+	 * reason left to run. It is shown only where it can be acted on — the
+	 * dashboard and the plugins screen — and only to people who can deactivate
+	 * plugins. A permanent notice on every admin screen would be irritating
+	 * rather than informative.
+	 *
+	 * @since  1.0.22
+	 * @access public
+	 * @return void
+	 */
+	public function deprecation_notice() {
+
+		if ( ! current_user_can( 'activate_plugins' ) ) {
+			return;
+		}
+
+		if ( ! function_exists( 'get_current_screen' ) ) {
+			return;
+		}
+
+		$screen = get_current_screen();
+
+		if ( null === $screen ) {
+			return;
+		}
+
+		$screens = array( 'dashboard', 'dashboard-network', 'plugins', 'plugins-network' );
+
+		if ( ! in_array( $screen->id, $screens, true ) ) {
+			return;
+		}
+
+		echo wp_kses_post( self::deprecation_message() );
+	}
+
+	/**
+	 * The text of the deprecation notice.
+	 *
+	 * Separate from the hook so a test can assert it without simulating an
+	 * admin screen.
+	 *
+	 * @since  1.0.22
+	 * @static
+	 * @access public
+	 * @return string
+	 */
+	public static function deprecation_message() {
+		return '<div class="notice notice-warning">'
+			. '<p><strong>Speed Up &#8211; Translation Cache is no longer needed.</strong></p>'
+			. '<p>WordPress 6.5 introduced performant translations: the core caches parsed translations itself, through <code>.l10n.php</code> files, without transients and faster than this plugin can.</p>'
+			. '<p>On WordPress 6.5 and later the two overlap, and the core implementation is the faster of the two.</p>'
+			. '<p><strong>You can safely deactivate this plugin.</strong> On WordPress 6.4 and earlier it still does useful work.</p>'
+			. '</div>';
 	}
 }
 

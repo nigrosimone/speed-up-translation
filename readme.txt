@@ -13,6 +13,10 @@ The translations reduces speed of Wordpress. This plugin offers a caching soluti
 
 == Description ==
 
+**This plugin is no longer needed on WordPress 6.5 or later.** Version 6.5 introduced performant translations: the core caches parsed translations itself, through `.l10n.php` files, without transients and faster than this plugin can.
+
+**You can safely deactivate it.** On WordPress 6.4 and earlier it still does useful work.
+
 The translations reduces speed of Wordpress.
 
 For localized WordPress the loading time of translation files accounts for 30% of the entire processing time (less or more 40 milliseconds per page).
